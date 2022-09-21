@@ -5,3 +5,9 @@ The following pages represent the different documentation details on what API's 
 * Programs for accessing the API's [call-api](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/call_api-Documentation)
 
 * [ASN and Network Queries](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/API:-ASN-and-Network-Queries)
+* [Malware Query](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/API:-Malware-Query)
+* [Malware Research](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/API:-Malware-Research)
+* [Reports Query](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/API:-Reports-Query)
+* [Scan/SSL](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/API:-Scan-SSL)
+* [Trusted Programs Query](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/API:-Trusted-Programs-Query)
+
