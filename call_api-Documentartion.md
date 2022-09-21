@@ -156,6 +156,6 @@ lich@pit:~$ ./call-api.py reports/query '{ "help":true }' pretty
 ```
 
 # CHANGELOG
+* 2021-10-25 - Added information on query limits
 * 2021-03-11 - Added in example to show the help pages for the API fields.
 * 2021-03-11 - Updated Perl and Python scripts to allow downloading of binary files
-* 2021-10-25 - Added information on query limits
