@@ -12,8 +12,8 @@ There are details about each API separately to include which type each one is. T
 ## Programs
 Here are two programs, one in Python and one in Perl to help with the execution and accessing the data through the API's:
 
-* Perl API Program: [call-api.pl](https://95fcbc4afe4ae74403dbb.admin.hardypress.com/wp-content/uploads/2021/03/call-api.pl_.zip)
-* Python API Program: [call-api.py](https://95fcbc4afe4ae74403dbb.admin.hardypress.com/wp-content/uploads/2021/03/call-api.py_.zip)
+* Perl API Program: [call-api.pl](https://github.com/The-Shadowserver-Foundation/api_utils/blob/main/call-api.pl)
+* Python API Program: [call-api.py](https://github.com/The-Shadowserver-Foundation/api_utils/blob/main/call-api.py)
 
 For either of these programs to function, they expect a file called ```~/.shadowserver.api``` to exist and to contain your API key and secret.  As an example:
 
@@ -27,7 +27,9 @@ uri = https://transform.shadowserver.org/api2/
 If an error like this occurs, it means that the query is going through a lot of data and the timeout in the program should be increased:
 
 ```
-freed0@pit:~$ ./call-api.py reports/query '{"report":"united-states", "date":"2020-10-27", "query":{"city":"ashburn"}, "limit":3}' pretty
+freed0@pit:~$ ./call-api.py reports/query '{"report":"united-states", \
+                                            "date":"2020-10-27", \
+                                            "query":{"city":"ashburn"}, "limit":3}' pretty
 API Exception: The read operation timed out
 ```
 
