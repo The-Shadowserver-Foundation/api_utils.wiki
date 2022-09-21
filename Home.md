@@ -3,7 +3,7 @@ The following pages represent the different documentation details on what API's 
 
 # Program Document Pages
 * [Programs for accessing the API's](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/call_api-Documentation)
-* [Program for managing Reports](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/report-manager.py-Documentation)
+* [Program for managing Reports](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/report-manager-Documentation)
 
 # API Document Pages
 * [ASN and Network Queries](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/API:-ASN-and-Network-Queries)
