@@ -1,4 +1,4 @@
-**Last Updated: 2022-03-09**
+**Last Updated: 2022-10-04**
 
 # Reports API
 An API to query the different reports received as well as to do basic queries of the data itself. This is meant as an optional replacement to the emails received with the report URL's. In all cases the queries and the data that is delivered is only from the reports that you would have normally received.  You only get the data on the networks you are responsible for.  You will not be able to get data on other networks or systems.  Note refer to the [API: Documentation](https://95fcbc4afe4ae74403dbb.admin.hardypress.com/what-we-do/network-reporting/api-documentation/) pages for testing details and examples. 
@@ -736,7 +736,7 @@ The query must contain one attribute that matches your organization's report fil
 For example the CERT-LT who has a report filter for the country code 'LT' might request:
 
 ```
- "query": { "ip": "92.62.137.155", "geo", "LT" }
+python3 call-api.py reports/device-info '{"query":{"geo":"lt","ip":"92.62.137.155"}}' pretty
 ```
 
 Response:
