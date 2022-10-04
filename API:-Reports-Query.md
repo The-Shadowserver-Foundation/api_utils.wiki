@@ -736,7 +736,7 @@ The query must contain one attribute that matches your organization's report fil
 For example the CERT-LT who has a report filter for the country code 'LT' might request:
 
 ```
-python3 call-api.py reports/device-info '{"query":{"geo":"lt","ip":"92.62.137.155"}}' pretty
+python3 call-api.py reports/device-info '{"query":{"geo":"lt","ip":"192.168.137.155"}}' pretty
 ```
 
 Response:
