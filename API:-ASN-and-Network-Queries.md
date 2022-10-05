@@ -29,7 +29,8 @@ Sample response (formatted):
     "prefix": "8.8.8.0/24",
     "asn": "15169",
     "asname_long": "GOOGLE",
-    "geo": "US"
+    "geo": "US",
+    "nic": "ARIN"
   }
 ]
 ```
@@ -57,7 +58,8 @@ Sample response (formatted):
     "asn": "15169",
     "asname_short": "GOOGLE",
     "asname_long": "GOOGLE",
-    "geo": "US"
+    "geo": "US",
+    "nic": "ARIN"
   }
 ]
 ```
