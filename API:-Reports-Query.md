@@ -187,6 +187,9 @@ report  : string : Specific report name
 limit   : number : Limit the number of records that are returned
 ```
 
+> Tip: for improved performance use the `id` returned by the _reports/list_ method to download the CSV version of the report.
+>   https://dl.shadowserver.org/uN6n7yZK90sdflkjdlLKTOkspksg?HjgX1lI_hAdsKGmVanG_Og
+
 Response:
 ```
 The requested data is handed back in JSON format.
