@@ -1,6 +1,6 @@
 
 # Reports API
-An API to query the different reports received as well as to do basic queries of the data itself. This is meant as an optional replacement to the emails received with the report URL's. In all cases the queries and the data that is delivered is only from the reports that you would have normally received.  You only get the data on the networks you are responsible for.  You will not be able to get data on other networks or systems.  Note refer to the [API: Documentation](https://95fcbc4afe4ae74403dbb.admin.hardypress.com/what-we-do/network-reporting/api-documentation/) pages for testing details and examples. 
+An API to query the different reports received as well as to do basic queries of the data itself. This is meant as an optional replacement to the emails received with the report URL's. In all cases the queries and the data that is delivered is only from the reports that you would have normally received.  You only get the data on the networks you are responsible for.  You will not be able to get data on other networks or systems.  Note refer to the [API: Documentation](call_api-Documentation) pages for testing details and examples. 
 
 # Modules
 * reports/subscribed - List of reports that the user is subscribed to
@@ -788,3 +788,5 @@ python3 call-api.py reports/schema '{"type":"scan-snmp"}' pretty
 }
 
 ```
+
+
