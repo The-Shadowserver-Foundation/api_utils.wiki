@@ -1,18 +1,19 @@
 
 # Reports API
+
 An API to query the different reports received as well as to do basic queries of the data itself. This is meant as an optional replacement to the emails received with the report URL's. In all cases the queries and the data that is delivered is only from the reports that you would have normally received.  You only get the data on the networks you are responsible for.  You will not be able to get data on other networks or systems.  Note refer to the [API: Documentation](call_api-Documentation) pages for testing details and examples. 
 
-# Modules
-* reports/subscribed - List of reports that the user is subscribed to
-* reports/types - List of all the types of reports that are available for the subscriber
-* reports/list - List of actual reports that could be downloaded
-* reports/download - Download specific report
-* reports/query - Query the stored data
-* reports/stats - Output stats
-* reports/device-info - Obtain device details for a given IP
-* reports/schema - Obtain JSON schema for a given report type
+## Methods
 
-## Reports methods
+* [device-info](#reportsdevice-info) - Obtain device details for a given IP
+* [download](#reportsdownload) - Download specific report
+* [list](#reportslist) - List of actual reports that could be downloaded
+* [query](#reportsquery) - Query the stored data
+* [schema](#reportsschema) - Obtain JSON schema for a given report type
+* [stats](#reportsstats) - Output stats
+* [subscribed](#reportssubscribed) - List of reports that the user is subscribed to
+* [types](#reportstypes) - List of all the types of reports that are available for the subscriber
+
 ### reports/subscribed
 Note that most organizations will only have a single list they are subscribed to and can get data on.
 
@@ -788,5 +789,3 @@ python3 call-api.py reports/schema '{"type":"scan-snmp"}' pretty
 }
 
 ```
-
-
