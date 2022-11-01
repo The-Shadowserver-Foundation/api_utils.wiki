@@ -1,4 +1,3 @@
-**Last Updated: 2022-10-04**
 
 # Reports API
 An API to query the different reports received as well as to do basic queries of the data itself. This is meant as an optional replacement to the emails received with the report URL's. In all cases the queries and the data that is delivered is only from the reports that you would have normally received.  You only get the data on the networks you are responsible for.  You will not be able to get data on other networks or systems.  Note refer to the [API: Documentation](https://95fcbc4afe4ae74403dbb.admin.hardypress.com/what-we-do/network-reporting/api-documentation/) pages for testing details and examples. 
@@ -788,21 +787,4 @@ python3 call-api.py reports/schema '{"type":"scan-snmp"}' pretty
    "device_vendor" : "string"
 }
 
-```
-
-
-# CHANGELOG
-* 2022-03-09 - Added sample report examples to the reports/list and report/download method descriptions.
-* 2021-07-28 - Removed alternative example from reports/download since that feature was removed once reports/query was added.
-* 2021-04-25 - Added stats method.
-* 2021-03-11 - Updated documents for clarity as well as adding the help were applicable. reports/query now requires a tighter search pattern to return results.  Queries no longer need to include a specify a report but instead must include an applicable filter.
-
-Old Example:
-```
-python3 call-api.py reports/query '{"report":"united-states", "date":"2020-10-27", "query":{"port":443}, "limit":1}' pretty
-```
-
-New Example:
-```
-python3 call-api.py reports/query '{"geo":"us", "date":"2020-10-27", "query":{"port":443}, "limit":1}' pretty
 ```
