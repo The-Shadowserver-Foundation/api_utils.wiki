@@ -1,4 +1,3 @@
-**Last Updated: 2021-10-25**
 
 # Introduction
 
