@@ -26,7 +26,7 @@ uri = https://transform.shadowserver.org/api2/
 If an error like this occurs, it means that the query is going through a lot of data and the timeout in the program should be increased:
 
 ```
-freed0@pit:~$ ./call-api.py reports/query '{"report":"united-states", \
+$ ./call-api.py reports/query '{"report":"united-states", \
                                             "date":"2020-10-27", \
                                             "query":{"city":"ashburn"}, "limit":3}' pretty
 API Exception: The read operation timed out
@@ -59,7 +59,7 @@ $ curl -s -X POST -H HMAC2:$hmac --data-binary @req  https://transform.shadowser
 
 And an example using the call-api program:
 ```
-freed0@pit:~$ ./call-api.py test/ping {} pretty
+$ ./call-api.py test/ping {} pretty
 {
     "pong": "2020-10-28 21:38:49"
 }
@@ -84,7 +84,7 @@ pong : string : current timestamp in UTC
 
 Example:
 ```
-freed0@pit:~$ ./call-api.py test/ping {} pretty
+$ ./call-api.py test/ping {} pretty
 {
     "pong": "2020-10-28 21:38:49"
 }
@@ -113,7 +113,7 @@ expiration  : string : expiration date (YYYY-MM-DD [HH:MM:SS] in UTC)`
 
 Example:
 ```
-freed0@pit:~$ ./call-api.py key/info {} pretty
+$ ./call-api.py key/info {} pretty
 [
     {
         "apikey": "<<API-KEY>>",
@@ -128,12 +128,157 @@ freed0@pit:~$ ./call-api.py key/info {} pretty
     }
 ]
 ```
+
+# Logic
+
+## AND
+
+Each query argument is combined with AND by default.
+
+This will return results that match both *asn*:`64512` **and** *geo*:`US`:
+
+`{ "query": { "asn": 64512, "geo": "US" } }`
+
+Example:
+
+```
+$ ./call-api.py reports/query '{"query":{"asn":64512,"geo":"US","date":"2023-02-14"},"limit":1}' pretty
+[
+    {
+        "timestamp": "2023-02-14 01:41:51Z",
+        "ip": "192.168.1.1",
+        "protocol": "tcp",
+        "port": "443",
+        "asn": "64512",
+        "geo": "US",
+        "type": "scan",
+        "infection": "ssl",
+        "tag": [
+            "http-favicon"
+        ]
+    }
+]
+```
+
+## OR
+
+The pipe (|) operator is used in place of OR.  This will return results that match *type*:`sinkhole` **or** *type*:`honeypot`:
+
+ `{ "query": { "type": [ "|sinkhole", "|honeypot" ] } }`
+
+Example:
+
+```
+$ ./call-api.py reports/query '{"query":{"geo":"US", "type":["|sinkhole","|honeypot"],"date":"2023-02-14"},"limit":1}' pretty
+[
+    {
+        "timestamp": "2023-02-14 00:02:24Z"
+        "ip": "192.168.1.2",
+        "protocol": "tcp",
+        "port": "1579",
+        "asn": "64512",
+        "geo": "US",
+        "type": "honeypot",
+        "infection": "masterblaster",
+        "tag": [
+            "masterblaster"
+        ]
+    }
+]
+```
+## NOT
+
+The exclamation (!) operator is used in place of NOT.  This will return results that match *asn*:`64512` and **not** *geo*:`US`:
+
+`{ "query": { "asn": 64512, "geo": "!US" } }`
+
+# Wildcards
+
+The asterix (*) operator can match zero or more characters, including an empty one.
+
+This would match `dhcp` or `dhcpd` or `dhcpdiscover`:
+
+ `{ "query": { "tag": "dhcp*" } }`
+
+Example:
+
+```
+$ ./call-api.py reports/query '{"query":{"geo":"US", "tag":"dhcp*","date":"2023-02-14"},"limit":1}' pretty
+[
+    {
+        "timestamp": "2023-02-14 01:47:31Z",
+        "ip": "192.168.1.3",
+        "protocol": "udp",
+        "asn": "64512",
+        "geo": "US",  
+        "type": "honeypot",
+        "infection": "ddos-amplification",
+        "tag": [
+            "dhcpdiscover"
+        ]
+    }
+]
+```
+
+The question mark (?) operator matches any single character.
+
+This would match `smtp` or `snmp`:
+
+ `{ "query": { "tag": "s??p" } }`
+
+Example:
+
+```
+$ ./call-api.py reports/query '{"query":{"geo":"US", "tag":"s??p","date":"2023-02-14"},"limit":1}' pretty
+[
+    {
+        "timestamp": "2023-02-14 00:14:17Z",
+        "ip": "192.168.1.4",
+        "protocol": "tcp",
+        "port": "25",
+        "asn": "64512",
+        "geo": "US",
+        "type": "scan",
+        "infection": "smtp",
+        "tag": [
+            "smtp"
+        ]
+    }
+]
+```
+
+# Regular expressions
+
+> Only fields specifically noted in the API documentation support regular expressions.
+
+A regular expression is bracketed between percent (%) characters:
+
+ `{ "query": { "tag": "%(snmp|smtp)%" } }`
+
+> The regular expression must match the entire string.
+
+The following operators are reserved and need to be escaped with a preceding backslash (\\):
+
+`. ? + * | { } [ ] ( ) " \`
+
+## Operators
+
+* The period **(.)** operator matches any character.
+* The question mark **(?)** operator matches any single character.
+* The plus **(+)** operator matches the preceding character one or more times.
+* The asterix **(*)** operator matches the preceding character zero or more times.
+* The curly brackets **({})** define the minimum and maximum time the preceding character can repeat.
+* The pipe **(|)** operator will match the longest pattern on either the left side OR the right side.
+* The parenthesis **( ... )** form a group to treat part of an expression as a single character.
+* The brackets **[ ... ]** define a character set.  Inside brackets the - indicates a range unless the - is the first character or escaped.  A ^ character in the bracket negates the character or range.  
+
 # Help Features
+
 Most of the API's have a help feature that will list out all the possible fields that are available to use in a query for that API.  Eventually detailed descriptions will be added to the help over time.
 
 Example:
 ```
-lich@pit:~$ ./call-api.py reports/query '{ "help":true }' pretty
+$ ./call-api.py reports/query '{ "help":true }' pretty
 [
     "agent",
     "application",
