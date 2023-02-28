@@ -13,8 +13,8 @@ shadowserver-collector:
     destination_queues:
       _default: [shadowserver-parser-queue]
     file_format: csv
-    api_key: "$API_KEY_your_received_from_the_shadowserver_foundation"
-    secret: "$SECRET_your_received_from_the_shadowserver_foundation"
+    api_key: "$API_KEY_received_from_the_shadowserver_foundation"
+    secret: "$SECRET_received_from_the_shadowserver_foundation"
   run_mode: continuous
 ```
 
