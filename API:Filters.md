@@ -96,6 +96,24 @@ $ ./call-api.py filters/cidr-update {} pretty
 }
 ```
 
+
+A call-api-json.py script is available to send large updates as a JSON file:
+
+```
+$ python3 call-api-json.py filters/cidr-update update.json 
+```
+
+Sample update.json:
+```
+{
+    "dry-run": 1,
+    "data": "192.168.100.1/32
+    192.168.103.6/32
+    172.16.4.0/20"
+}
+```
+
+
 ## filters/rhost-contents
 
 Returns the contents for the linked Organization's RHost report filter.
@@ -176,5 +194,21 @@ Error Example:
 $ ./call-api.py filters/rhost-update {} pretty
 {
   "error": "API key is linked to multiple organizations"
+}
+```
+
+A call-api-json.py script is available to send large updates as a JSON file:
+
+```
+$ python3 call-api-json.py filters/rhost-update update.json 
+```
+
+Sample update.json:
+```
+{
+    "dry-run": 1,
+    "data": "com.example.
+    net.example.
+    myexample"
 }
 ```
