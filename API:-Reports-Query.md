@@ -188,10 +188,11 @@ id      : string : Report id
 report  : string : Specific report name 
 limit   : number : Limit the number of records that are returned
 ```
+> This method is depreciated and may be removed in a future update.
 
-> Tip: for improved performance use the `id` returned by the _reports/list_ method to download the CSV version of the report.
+> Use the `id` returned by the _reports/list_ method to download the CSV version of the report.
 >
->   https://dl.shadowserver.org/uN6n7yZK90sdflkjdlLKTOkspksg?HjgX1lI_hAdsKGmVanG_Og
+>   `https://dl.shadowserver.org/uN6n7yZK90sdflkjdlLKTOkspksg?HjgX1lI_hAdsKGmVanG_Og`
 >
 > Please see the [report-manager](https://github.com/The-Shadowserver-Foundation/api_utils#report-manager) utility for more details.
 
