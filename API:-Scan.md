@@ -18,7 +18,7 @@ Query the collected data from the daily SSL scans.
 Fields:
 ```
 apikey : string : your api key
-query : dictionary : query paramaters
+query : dictionary : query parameters
 date : string : date (YYYY-MM-DD) or range (YYYY-MM-DD:YYYY-MM-DD) 'now' may be used in place of a date
 page : number : default is 1; used to obtain additional pages of results
 ```
