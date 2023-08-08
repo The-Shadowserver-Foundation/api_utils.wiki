@@ -7,8 +7,8 @@ Each of the methods in this API require special authorization.
 
 ## Methods
 
-* [ssl](#scan-ssl) - Query the collected data from the daily SSL scans.
-* [target-update](#scan-target-update) - Update the domain target list for an organization.
+* [ssl](#scanssl) - Query the collected data from the daily SSL scans.
+* [target-update](#scantarget-update) - Update the domain target list for an organization.
 
 
 # scan/ssl
