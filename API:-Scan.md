@@ -1,7 +1,19 @@
-** LAST UPDATED:  2021-03-11 **
+# Scan API
+
+An API to interact with the scan project.  Please refer to the [API: Documentation](call_api-Documentation) pages for testing details and examples. 
+
+Each of the methods in this API require special authorization.
+
+
+## Methods
+
+* [ssl](#scan-ssl) - Query the collected data from the daily SSL scans.
+* [target-update](#scan-target-update) - Update the domain target list for an organization.
+
 
 # scan/ssl
-An API to allow querying of the collected SSL data from the daily SSL scans.
+
+Query the collected data from the daily SSL scans.
 
 Fields:
 ```
@@ -13,7 +25,7 @@ page : number : default is 1; used to obtain additional pages of results
 
 ## Help
 ```
-freed0@pit:~$ ./call-api.py scan/ssl '{"help":true}' pretty
+$ ./call-api.py scan/ssl '{"help":true}' pretty
 [
     "algorithm",
     "asn",
@@ -207,7 +219,7 @@ array of up to 1,000 matching records
 
 Example:
 ```
-freed0@pit:~$ ./call-api.py scan/ssl '{"port":443, "limit":1, "date":"2020-12-21"}' pretty
+$ ./call-api.py scan/ssl '{"port":443, "limit":1, "date":"2020-12-21"}' pretty
 [
     {
         "issuer_given_name": "",
@@ -304,5 +316,58 @@ freed0@pit:~$ ./call-api.py scan/ssl '{"port":443, "limit":1, "date":"2020-12-21
     }
 ]
 ```
-# CHANGELOG
-* 2021-03-11 - Initial release
+
+## scan/target-update
+
+Update the domain target list for an organization.
+
+Required Fields:
+
+```
+apikey : string : Your API key
+data   : string : filter contents
+```
+
+Response:
+
+```
+JSON object containing result details
+```
+
+The data must contain one or more fully qualified domain names separated by any combination of commas, spaces, or newlines.
+
+
+Successful Example:
+
+```
+$ ./call-api.py scan/target-update '{"data":"www.example.com mail.example.com"}' pretty
+
+{
+  "accepted":
+        { "count": 2 }
+}
+```
+
+Error Example:
+
+```
+$ ./call-api.py scan/target-update {} pretty
+{
+  "error": "Access denied"
+}
+```
+
+A call-api-json.py script is available to send large updates as a JSON file:
+
+```
+$ python3 call-api-json.py filters/rhost-update update.json 
+```
+
+Sample update.json:
+```
+{
+    "dry-run": 1,
+    "data": "www.example.com
+    mail.example.com"
+}
+```
