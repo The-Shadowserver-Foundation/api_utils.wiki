@@ -10,7 +10,7 @@ The following pages represent the different documentation details on what API's 
 * [Malware Query](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/API:-Malware-Query)
 * [Malware Research](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/API:-Malware-Research)
 * [Reports Query](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/API:-Reports-Query)
-* [Scan/SSL](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/API:-Scan-SSL)
+* [Scan](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/API:-Scan)
 * [Trusted Programs Query](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/API:-Trusted-Programs-Query)
 * [Filters](API%3aFilters)
 
