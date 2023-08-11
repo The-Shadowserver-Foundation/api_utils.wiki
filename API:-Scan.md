@@ -366,7 +366,6 @@ $ python3 call-api-json.py scan/target-update update.json
 Sample update.json:
 ```
 {
-    "dry-run": 1,
     "data": "www.example.com
     mail.example.com"
 }
