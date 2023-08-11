@@ -325,7 +325,7 @@ Required Fields:
 
 ```
 apikey : string : Your API key
-data   : string : filter contents
+data   : string : target contents
 ```
 
 Response:
