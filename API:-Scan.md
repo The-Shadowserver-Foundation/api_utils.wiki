@@ -360,7 +360,7 @@ $ ./call-api.py scan/target-update {} pretty
 A call-api-json.py script is available to send large updates as a JSON file:
 
 ```
-$ python3 call-api-json.py filters/rhost-update update.json 
+$ python3 call-api-json.py scan/target-update update.json 
 ```
 
 Sample update.json:
