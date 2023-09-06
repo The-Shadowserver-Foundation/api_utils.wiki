@@ -7,6 +7,7 @@ The following pages represent the different documentation details on what API's 
 
 # API Document Pages
 * [ASN and Network Queries](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/API:-ASN-and-Network-Queries)
+* [Honeypot](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/API:-Honeypot)
 * [Malware Query](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/API:-Malware-Query)
 * [Malware Research](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/API:-Malware-Research)
 * [Reports Query](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/API:-Reports-Query)
