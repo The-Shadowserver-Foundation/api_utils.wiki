@@ -308,7 +308,7 @@ python3 call-api.py reports/download '{"id":"test:scan_vnc", "limit":3}' pretty
 
 ### reports/query
 
-Returns a list of events matching the query parameters.
+Returns a list of events matching the query parameters.  This method is provided for research purposes and is not intended to replace the reports.  The results returned provide less detail that what appears in the reports.
 
 Fields:
 ```
