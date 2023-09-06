@@ -307,6 +307,9 @@ python3 call-api.py reports/download '{"id":"test:scan_vnc", "limit":3}' pretty
 
 
 ### reports/query
+
+Returns a list of events matching the query parameters.
+
 Fields:
 ```
 apikey : string     : Your API key 
