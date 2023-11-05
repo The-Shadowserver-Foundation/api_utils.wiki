@@ -49,6 +49,7 @@ python3 call-api.py honeypot/common-vulnerabilities '{"date":"2022-07-05","limit
 
 Lists the honeypot exploited vulnerabilities in descending order of number of IPs for a given day.
 
+The output is similar to the [exploited vulnerabilities](https://dashboard.shadowserver.org/statistics/honeypot/monitoring/vulnerability/?category=monitoring&statistic=unique_ips&limit=100) page on the dashboard including the additional details pop-up.
 
 Required Field:
 
