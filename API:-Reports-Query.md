@@ -8,7 +8,6 @@ A complete list of report types and their schema is published at https://interch
 ## Methods
 
 * [device-info](#reportsdevice-info) - Obtain device details for a given IP
-* [download](#reportsdownload) - Download specific report
 * [list](#reportslist) - List of actual reports that could be downloaded
 * [query](#reportsquery) - Query the stored data
 * [schema](#reportsschema) - Obtain JSON schema for a given report type
@@ -106,6 +105,13 @@ Response:
 array of up to 1,000 matching records
 ```
 
+> Use the `id` to download the CSV version of the report.
+>
+>   `https://dl.shadowserver.org/uN6n7yZK90sdflkjdlLKTOkspksg?HjgX1lI_hAdsKGmVanG_Og`
+>
+> Please see the [report-manager](https://github.com/The-Shadowserver-Foundation/api_utils#report-manager) utility for more details.
+
+
 Example request data:
 ```
 freed0@pit:~$ ./call-api.py reports/list '{"reports":["united-states"], "limit":3}' pretty
@@ -148,159 +154,6 @@ python3 call-api.py reports/list '{"reports":["united-states", "california"], "t
         "id": "3lG4u-cHIOY9083oihdkUGIkhdsjuj38sdlkn0u92345AHyO9g5H5PK7A",
         "file": "2020-10-27-hp_ics_scan-california-region.csv"
     }
-]
-```
-
-Sample report content is available with the `test` reports filter:
-```
-python3 call-api.py reports/list '{"reports":["test"],"limit":3}' pretty
-
-[
-   {
-      "report" : "test",
-      "timestamp" : "2010-02-10",
-      "file" : "2010-02-10-scan_elasticsearch-test.csv",
-      "type" : "scan_elasticsearch",
-      "id" : "test:scan_elasticsearch"
-   },
-   {
-      "report" : "test",
-      "timestamp" : "2010-02-10",
-      "file" : "2010-02-10-scan_exchange-test.csv",
-      "type" : "scan_exchange",
-      "id" : "test:scan_exchange"
-   },
-   {
-      "report" : "test",
-      "timestamp" : "2010-02-10",
-      "file" : "2010-02-10-blocklist-test.csv",
-      "id" : "test:blocklist",
-      "type" : "blocklist"
-   }
-]
-```
-
-### reports/download
-Fields:
-```
-apikey  : string : Your API key
-id      : string : Report id
-report  : string : Specific report name 
-limit   : number : Limit the number of records that are returned
-```
-> This method is depreciated and may be removed in a future update.
-
-> Use the `id` returned by the _reports/list_ method to download the CSV version of the report.
->
->   `https://dl.shadowserver.org/uN6n7yZK90sdflkjdlLKTOkspksg?HjgX1lI_hAdsKGmVanG_Og`
->
-> Please see the [report-manager](https://github.com/The-Shadowserver-Foundation/api_utils#report-manager) utility for more details.
-
-Response:
-```
-The requested data is handed back in JSON format.
-```
-
-Example request data:
-```
-python3 call-api.py reports/download '{"id":"uN6n7yZK90sdflkjdlLKTOkspksg?HjgX1lI_hAdsKGmVanG_Og", "limit":3}' pretty
-
-[
-   {
-      "sic" : "",
-      "source" : "Alien Vault",
-      "geo" : "US",
-      "asn" : "20115",
-      "region" : "SOUTH CAROLINA",
-      "sector" : "Information Technology",
-      "reason" : "Malicious Host US",
-      "city" : "DUNCAN",
-      "ip" : "35.131.161.166",
-      "hostname" : "",
-      "timestamp" : "2020-10-26 07:00:12",
-      "naics" : "517311"
-   },
-   {
-      "ip" : "35.188.187.206",
-      "timestamp" : "2020-10-26 07:00:12",
-      "hostname" : "",
-      "naics" : "519130",
-      "sic" : "",
-      "geo" : "US",
-      "asn" : "15169",
-      "source" : "Alien Vault",
-      "sector" : "Information Technology",
-      "region" : "IOWA",
-      "city" : "COUNCIL BLUFFS",
-      "reason" : "Malicious Host US"
-   },
-   {
-      "city" : "THE DALLES",
-      "reason" : "Malicious Host US",
-      "region" : "OREGON",
-      "sector" : "Information Technology",
-      "source" : "Alien Vault",
-      "geo" : "US",
-      "asn" : "15169",
-      "sic" : "",
-      "naics" : "519130",
-      "hostname" : "",
-      "timestamp" : "2020-10-26 07:00:12",
-      "ip" : "35.233.182.140"
-   }
-]
-```
-
-Sample report content is available by supplying an id with a `test:` prefix followed by the report type:
-
-```
-python3 call-api.py reports/download '{"id":"test:scan_vnc", "limit":3}' pretty
-[
-   {
-      "banner" : "RFB 003.003|kVNC Server is not licensed correctly.||Connections will be prohibited until a valid license key is applied.",
-      "geo" : "ZZ",
-      "ip" : "192.168.0.1",
-      "naics" : 0,
-      "region" : "Region",
-      "sector" : "",
-      "hostname" : "node01.example.com",
-      "asn" : 64512,
-      "port" : "5900",
-      "sic" : 0,
-      "city" : "City",
-      "timestamp" : "2010-02-10 00:00:00",
-      "product" : "kVNC (Unlicensed)"
-   },
-   {
-      "banner" : "RFB 005.000",
-      "geo" : "ZZ",
-      "ip" : "192.168.0.2",
-      "naics" : 0,
-      "region" : "Region",
-      "sector" : "Communications, Service Provider, and Hosting Service",
-      "hostname" : "node02.example.com",
-      "asn" : 64512,
-      "port" : "5900",
-      "sic" : 0,
-      "city" : "City",
-      "timestamp" : "2010-02-10 00:00:01",
-      "product" : "RealVNC Enterprise v5.3 or later"
-   },
-   {
-      "banner" : "RFB 003.003|Too many security failures",
-      "geo" : "ZZ",
-      "ip" : "192.168.0.3",
-      "naics" : 0,
-      "region" : "Region",
-      "sector" : "Communications, Service Provider, and Hosting Service",
-      "hostname" : "node03.example.com",
-      "asn" : 64512,
-      "port" : "5901",
-      "sic" : 0,
-      "city" : "City",
-      "timestamp" : "2010-02-10 00:00:02",
-      "product" : "VNC protocol 3.3 (locked out)"
-   }
 ]
 ```
 
