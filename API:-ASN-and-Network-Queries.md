@@ -1,4 +1,3 @@
-**Last Updated: 2022-10-04**
 
 # Introduction
 These are web based API's for the purpose of querying different parts of routing and networking.  The modules that are included are as follows:
@@ -87,7 +86,7 @@ Sample response (formatted):
 Sample query:
 
 ```
-https://api.shadowserver.org/net/asn?prefix=22414&v6
+https://api.shadowserver.org/net/asn?prefix=22414&v=6
 ```
 
 Sample response (formatted):
