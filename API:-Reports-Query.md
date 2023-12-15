@@ -109,50 +109,56 @@ array of up to 1,000 matching records
 >
 >   `https://dl.shadowserver.org/uN6n7yZK90sdflkjdlLKTOkspksg?HjgX1lI_hAdsKGmVanG_Og`
 >
-> Please see the [report-manager](https://github.com/The-Shadowserver-Foundation/api_utils#report-manager) utility for more details.
+> Please see the [report-manager](https://github.com/The-Shadowserver-Foundation/api_utils#report-manager) utility for an automation example.
 
 
 Example request data:
 ```
-freed0@pit:~$ ./call-api.py reports/list '{"reports":["united-states"], "limit":3}' pretty
+python3 call-api.py reports/list '{"date":"2023-12-10", "limit":3}' pretty
 [
-    {
-        "report": "united-states",
-        "timestamp": "2020-09-28",
-        "file": "2020-09-28-blocklist-united_states_of_america-geo.csv",
-        "id": "uN6n7yZK90sdflkjdlLKTOkspksg?HjgX1lI_hAdsKGmVanG_Og"
-    },
-    {
-        "id": "ZjM0guFABt8KLHohis67lk23vjosu09lns934I5uqbPbKW6AHg",
-        "file": "2020-09-28-botnet_drone-united_states_of_america-geo.csv",
-        "timestamp": "2020-09-28",
-        "report": "united-states"
-    },
-    {
-        "file": "2020-09-28-caida_ip_spoofer-united_states_of_america-geo.csv",
-        "id": "3kkOMxJknsfe098yuweklnsvdoi0-9uwljIHOFR3ebOyfOYovjQ",
-        "timestamp": "2020-09-28",
-        "report": "united-states"
-    }
+   {
+      "file" : "2023-12-10-blocklist-example-geo.csv",
+      "id": "AuN6n7yZK90sdflkjdlLKTOkspksg?HjgX1lI_hAdsKHmVanG_Og"
+      "report" : "example",
+      "timestamp" : "2023-12-10",
+      "type" : "blocklist",
+      "url" : "https://www.shadowserver.org/what-we-do/network-reporting/blocklist-report/"
+   },
+   {
+      "file" : "2023-12-10-compromised_website-example-geo.csv",
+      "id": "ZjM0guFABt8KLHohi9s67lk23vjosu09lns934I5uqbP7KW6AHg",
+      "report" : "example",
+      "timestamp" : "2023-12-10",
+      "type" : "compromised_website",
+      "url" : "https://www.shadowserver.org/what-we-do/network-reporting/compromised-website-report/"
+   },
+   {
+      "file" : "2023-12-10-device_id-example-geo.csv",
+      "id": "3kkOMxJknsfe098yuwek5lnsvdoi0-9uwljIHOFR3ebOyf9YovjQ",
+      "report" : "example",
+      "timestamp" : "2023-12-10",
+      "type" : "device_id",
+      "url" : "https://www.shadowserver.org/what-we-do/network-reporting/device-identification-report/"
+   }
 ]
 ```
 
 An example specifying the report type:
 ```
-python3 call-api.py reports/list '{"reports":["united-states", "california"], "type":"hp_ics_scan", "date":"2020-10-27"}' pretty
+python3 call-api.py reports/list '{"type":"hp_ics_scan", "date":"2020-10-27"}' pretty
 
 [
     {
         "timestamp": "2020-10-27",
-        "report": "united-states",
-        "file": "2020-10-27-hp_ics_scan-united_states_of_america-geo.csv",
+        "report": "example",
+        "file": "2020-10-27-hp_ics_scan-example-geo.csv",
         "id": "60EL63IKLH90uLKJ3xcmXW93403mnkdsfiuIje-0nmdsseTXNP5EgDog"
     },
     {
-        "report": "california",
+        "report": "example",
         "timestamp": "2020-10-27",
         "id": "3lG4u-cHIOY9083oihdkUGIkhdsjuj38sdlkn0u92345AHyO9g5H5PK7A",
-        "file": "2020-10-27-hp_ics_scan-california-region.csv"
+        "file": "2020-10-27-hp_ics_scan-example-geo.csv"
     }
 ]
 ```
