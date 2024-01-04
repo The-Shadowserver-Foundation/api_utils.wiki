@@ -30,7 +30,7 @@ array of lists you are subscribed to
 
 Example:
 ```
-freed0@pit:~$ ./call-api.py reports/subscribed {} pretty
+python3 call-api.py reports/subscribed {} pretty
 [
     "united-states",
     "california",
@@ -53,7 +53,7 @@ List of available types of reports.
 
 Example 1:
 ```
-freed0@pit:~$ ./call-api.py reports/types {} pretty
+python3 call-api.py reports/types {} pretty
 [
    "blocklist",
    "device_id",
@@ -70,7 +70,7 @@ freed0@pit:~$ ./call-api.py reports/types {} pretty
 
 Example 2:
 ```
-freed0@pit:~$ ./call-api.py reports/types '{ "detail": true }' pretty
+python3 call-api.py reports/types '{ "detail": true }' pretty
 [
    {
       "url" : "https://www.shadowserver.org/what-we-do/network-reporting/accessible-ftp-report/",
@@ -539,7 +539,7 @@ The date, type, and number of events for each report type as a two dimensional a
 Example:
 
 ```
-python3 call-api.py reports/stats '{"report":"united-states","type":"scan-exchange", "date":"2021-04-24:2021-04-26"}' pretty
+python3 call-api.py reports/stats '{"type":"scan_exchange", "date":"2021-04-24:2021-04-26"}' pretty
 
 [
     [
@@ -549,17 +549,17 @@ python3 call-api.py reports/stats '{"report":"united-states","type":"scan-exchan
     ],
     [
         "2021-04-24",
-        "scan-exchange",
+        "scan_exchange",
         2055
     ],
     [
         "2021-04-25",
-        "scan-exchange",
+        "scan_exchange",
         2034
     ],
     [
         "2021-04-26",
-        "scan-exchange",
+        "scan_exchange",
         2030
     ]
 ]
@@ -568,7 +568,7 @@ python3 call-api.py reports/stats '{"report":"united-states","type":"scan-exchan
 Different example of date filtering:
 
 ```
-python3 call-api.py reports/stats '{"report":"united-states","type":"scan-exchange", "date":"-3:now"}' pretty
+python3 call-api.py reports/stats '{"type":"scan_exchange", "date":"-3:now"}' pretty
 
 [
     [
@@ -578,17 +578,17 @@ python3 call-api.py reports/stats '{"report":"united-states","type":"scan-exchan
     ],
     [
         "2021-04-24",
-        "scan-exchange",
+        "scan_exchange",
         2055
     ],
     [
         "2021-04-25",
-        "scan-exchange",
+        "scan_exchange",
         2034
     ],
     [
         "2021-04-26",
-        "scan-exchange",
+        "scan_exchange",
         2030
     ]
 ]
