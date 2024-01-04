@@ -24,12 +24,9 @@ Sample response (formatted):
 ```
 [
   {
-    "asname_short": "GOOGLE",
-    "prefix": "8.8.8.0/24",
     "asn": "15169",
-    "asname_long": "GOOGLE",
-    "geo": "US",
-    "nic": "ARIN"
+    "asn_name": "Google LLC",
+    "prefix": "8.8.8.0/24",
   }
 ]
 ```
@@ -55,10 +52,7 @@ Sample response (formatted):
     "prefix": "8.8.8.0/24",
     "peer": "1101 8220 21320 47605 51088",
     "asn": "15169",
-    "asname_short": "GOOGLE",
-    "asname_long": "GOOGLE",
-    "geo": "US",
-    "nic": "ARIN"
+    "asn_name": "Google LLC"
   }
 ]
 ```
@@ -107,11 +101,10 @@ Sample response (formatted):
 
 ```
 {
-  "asname_short": "CISCOSYSTEMS",
-  "date": "19870506",
-  "asn": "109",
-  "asname_long": "CISCOSYSTEMS",
-  "geo": "US",
-  "nic": "arin"
+   "asn" : "15169",
+   "asn_name" : "Google LLC",
+   "date" : "20120224",
+   "geo" : "US",
+   "nic" : "ARIN"
 }
 ```
