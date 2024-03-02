@@ -73,7 +73,7 @@ Sample query:
 https://api.shadowserver.org/net/asn?prefix=22414
 ```
 
-Sample response (formatted):
+Sample response:
 
 ```
 ["208.82.236.0/22"]
@@ -85,7 +85,7 @@ Sample query:
 https://api.shadowserver.org/net/asn?prefix=22414&v=6
 ```
 
-Sample response (formatted):
+Sample response:
 
 ```
 ["2620:7e::/44","2620:7e:2::/48"]
