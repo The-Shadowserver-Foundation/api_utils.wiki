@@ -23,11 +23,12 @@ Sample response (formatted):
 
 ```
 [
-  {
-    "asn": "15169",
-    "asn_name": "Google LLC",
-    "prefix": "8.8.8.0/24",
-  }
+   {
+      "asn" : 15169,
+      "asn_name" : "Google LLC",
+      "ip" : "8.8.8.8",
+      "prefix" : "8.8.8.0/24"
+   }
 ]
 ```
 
@@ -48,12 +49,13 @@ Sample response (formatted):
 
 ```
 [
-  {
-    "prefix": "8.8.8.0/24",
-    "peer": "1101 8220 21320 47605 51088",
-    "asn": "15169",
-    "asn_name": "Google LLC"
-  }
+   {
+      "asn" : 15169,
+      "asn_name" : "Google LLC",
+      "ip" : "8.8.8.8",
+      "peer": "1101 8220 21320 47605 51088",
+      "prefix" : "8.8.8.0/24"
+   }
 ]
 ```
 
@@ -94,7 +96,7 @@ Sample response (formatted):
 Sample query:
 
 ```
-https://api.shadowserver.org/net/asn?query=109
+https://api.shadowserver.org/net/asn?query=15169
 ```
 
 Sample response (formatted):
