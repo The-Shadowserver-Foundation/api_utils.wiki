@@ -7,9 +7,29 @@ Each of the methods in this API require special authorization.
 
 ## Methods
 
+* [network](#scannetwork) - Returns a list of CIDR blocks Shadowserver uses for network scans.
 * [ssl](#scanssl) - Query the collected data from the daily SSL scans.
 * [target-update](#scantarget-update) - Update the domain target list for an organization.
 
+# scan/network
+
+Returns a list of CIDR blocks Shadowserver uses for network scans.
+
+Fields:
+```
+apikey : string : your api key
+```
+
+Example:
+
+```
+$ ./call-api.py scan/network '{}' pretty
+[
+    "2001:470:1:c84::/64",
+    "64.62.197.0/24",
+    "184.105.237.192/26"
+]
+```
 
 # scan/ssl
 
