@@ -4,6 +4,8 @@
 This web-based API is a source of meta data related to known good files that we have indexed.  It includes about 80 different applications
 Note: Rate limiting by source IP is set to 10 queries per second.
 
+An API key is not required for this module.
+
 ## Trusted Program
 Returns a JSON response containing the details for the requested program. Replaces bin-test.shadowserver.org.
 
