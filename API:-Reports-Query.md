@@ -5,6 +5,8 @@ An API to query the different reports received as well as to do basic queries of
 
 A complete list of report types and their schema is published at https://interchange.shadowserver.org/schema/reports.json.
 
+Access to methods in this module are limited to members of the reports group.
+
 ## Methods
 
 * [device-info](#reportsdevice-info) - Obtain device details for a given IP
