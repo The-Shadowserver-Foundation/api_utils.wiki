@@ -165,6 +165,11 @@ python3 call-api.py reports/list '{"type":"hp_ics_scan", "date":"2020-10-27"}' p
 ]
 ```
 
+### reports/download
+
+This method is depreciated and will be removed 2026-02-02.
+
+Please see the reports/list method for download details.
 
 
 ### reports/query
