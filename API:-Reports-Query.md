@@ -104,7 +104,7 @@ limit   : number : Limit the query to a specific number of records
 
 Response:
 ```
-array of up to 1,000 matching records
+array of matching records
 ```
 
 > Use the `id` to download the CSV version of the report.
