@@ -10,6 +10,7 @@ Each of the methods in this API require special authorization.
 * [network](#scannetwork) - Returns a list of CIDR blocks Shadowserver uses for network scans.
 * [ssl](#scanssl) - Query the collected data from the daily SSL scans.
 * [target-update](#scantarget-update) - Update the domain target list for an organization.
+* [cve-list](#scancve-list) - Returns the list of CVEs identified during network scans.
 
 # scan/network
 
@@ -389,4 +390,28 @@ Sample update.json:
     "data": "www.example.com
     mail.example.com"
 }
+```
+
+## scan/cve-list
+
+Returns the list of CVEs identified during network scans.
+
+Example request:
+
+`python3 call-api.py scan/cve-list '{}' pretty`
+
+Example response:
+
+```
+[
+  "cve-2017-6736",
+  "cve-2018-19410",
+  "cve-2019-0708",
+  "cve-2019-19006",
+...
+  "cve-2026-27944",
+  "cve-2026-33660",
+  "cve-2026-33696"
+]
+
 ```
