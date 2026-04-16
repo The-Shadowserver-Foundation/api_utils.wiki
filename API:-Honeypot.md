@@ -59,11 +59,11 @@ Required Field:
 
 Optional Fields:
 ```
-    date   : string     : date (YYYY-MM-DD)
-    iot    : string     : "yes" or "no"
-    kev    : string     : "yes" or "no"
-    geo    : list       : two letter country code
-    limit  : integer    : maximum number of records to return
+    date     : string     : date (YYYY-MM-DD)
+    iot      : string     : "yes" or "no"
+    cisa_kev : string     : "yes" or "no"
+    geo      : list       : two letter country code
+    limit    : integer    : maximum number of records to return
 ```
 
 Response:
