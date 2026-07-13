@@ -13,7 +13,7 @@ The following pages represent the different documentation details on what API's 
 * [Reports Query](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/API:-Reports-Query)
 * [Scan](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/API:-Scan)
 * [Trusted Programs Query](https://github.com/The-Shadowserver-Foundation/api_utils/wiki/API:-Trusted-Programs-Query)
-* [Filters](API%3aFilters)
+* [Filters](API:-Filters)
 
 # Related
 * [IntelMQ](IntelMQ)
