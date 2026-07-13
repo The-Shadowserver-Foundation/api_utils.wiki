@@ -512,6 +512,9 @@ python3 call-api.py reports/query '{"date":"2020-10-01:2020-10-28", "query":{"ge
 ]
 ```
 
+> Error 412: Precondition Failed means the query is incomplete or the filter is not allowed
+
+
 # reports/stats
 An API option to allow looking through the history of the statistics of the different reports.  Note that if the consumer is subscribed to more than one filter or report set, you will need to  specify a filter using the ```report``` filter for that report set of statistics.
 
@@ -626,6 +629,9 @@ Response:
    "device_vendor" : "TP-Link"
 }
 ```
+
+> Error 412: Precondition Failed means the query is incomplete or the filter is not allowed
+
 
 ## reports/schema
 
