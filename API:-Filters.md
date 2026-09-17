@@ -67,11 +67,7 @@ JSON object containing result details
 
 The filter data must contain one or more CIDRs separated by any combination of commas, spaces, or newlines.
 
-Requirements:
-  * IPv4 CIDRs must be smaller than a /24.
-  * IPv6 CIDRs must be a /128.
-
-Larger CIDRs that are not currently configured will be rejected.  Rejected CIDRs can be added by emailing report_admin@shadowserver.org.
+> Note: Filter changes are not applied immediately, but are queued for review.
 
 
 Partially Successful Example:
@@ -174,6 +170,9 @@ JSON object containing result details
 The filter data must contain one or more reverse order domains separated by any combination of commas, spaces, or newlines.
 
 Reverse domains must contain at least two elements and end with a '.'.
+
+> Note: Filter changes are not applied immediately, but are queued for review.
+
 
 Partially Successful Example:
 
